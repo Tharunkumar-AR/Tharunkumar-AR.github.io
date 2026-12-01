@@ -734,18 +734,59 @@ const PROJECTS = [
   },
   {
     slug: "nacelle-cfd", featured: true,
-    title: "Engine placement and lift, studied with CFD", season: "High school", areas: ["aero"],
+    title: "Engine placement and lift, studied with CFD", season: "2024", areas: ["aero"],
     context: "Independent research project",
     summary: "How the position of an engine nacelle on an aircraft changes pressure distribution and lift.",
     intro: "A self-directed research project asking where an aircraft’s engines should sit for the best aerodynamic efficiency. I set up CFD simulations across nacelle positions and analyzed how the pressure distributions and resulting forces changed.",
-    hook: ["5,850+", "CFD data points analyzed"],
-    learned: "This was my first research project. I learned how to set up CFD simulations and check them, how to make sense of thousands of data points, and how small changes in geometry ripple into pressure fields and lift.",
-    body: [
-      "Using computational fluid dynamics, I modeled a wing with the engine nacelle placed at different positions and compared the pressure fields and forces each produced.",
-      "The analysis showed that lift optimization is tied to where the nacelle sits relative to the wing — specifically, to the high-pressure zones the nacelle creates around it."
+    image: "assets/img/nacelle-cfd/particle-traces.webp", alt: "CFD pressure contours and particle traces around the wing and nacelle for the three positions",
+    stats: [["3", "nacelle positions simulated"], ["~630k", "cells in each mesh"], ["100 km/h", "airflow at a 3° angle of attack"], ["3.8", "best lift-to-drag ratio, against 2.1 at the baseline"]],
+    subsystems: [
+      ["Question", "What effect does engine placement have on a wing’s lift and, through that, its lift-to-drag ratio? To keep it tractable I moved only the nacelle’s position relative to a uniform wing section, left out the fuselage and tail and treated the engine as a casing that produces no thrust."],
+      ["Geometry", "A NACA 2412 wing section with a 203.2 mm span and 50.8 mm chord, and a custom nacelle 40.64 mm long with a 21.69 mm inlet, both modeled in CAD and scaled down to keep the meshes manageable. The nacelle sat at a baseline position and 5.08 mm to either side of it."],
+      ["Simulation", "Incompressible flow in SimScale at 100 km/h and a 3° angle of attack, with an air density of 1.1965 kg/m³. Each configuration got a near-identical mesh of about 630,000 cells and ran for 1,500 s of solver time, logging forces every 10 s."],
+      ["Results", "With the nacelle slightly forward of the wing’s leading edge, lift rose to about 0.272 N from 0.216 N at the baseline, and drag fell to about 0.0714 N from 0.105 N. The aft position landed in between on both. Lift-to-drag went from about 2.1 at the baseline to 2.5 aft and 3.8 forward."],
+      ["Why", "A nacelle builds high pressure ahead of its inlet and, to a lesser degree, behind its outlet. Moving it forward lines the stronger inlet zone up with the wing’s underside, widening the pressure difference across the wing. Staggering the two bodies also keeps the wing out of the fast flow leaving the nacelle, which cuts drag."]
     ],
+    deepDives: [
+      ["Checking convergence", "Only data after 800 s of solver time counts.", [
+        ["Method", "Before reading any forces, I watched each run’s residuals for velocity, pressure and turbulence. All of them stayed below 1e-3 with little fluctuation after the 800 s mark, and the force plots had flattened by then too."],
+        ["Why it matters", "Every comparison of lift, drag and lift-to-drag uses only the converged window from 800 to 1,500 s. Core-hour limits ruled out repeated trials, so the long run time did that job instead."]
+      ]],
+      ["Boundary conditions", "How the 3° angle of attack was set without tilting the wing.", [
+        ["Setup", "The sides of the flow region and the wing–engine body were slip walls, which ignore friction; shear forces have little effect on lift. The front and bottom faces were velocity inlets, and the top and back faces pressure outlets. The region measured 10 × 30 × 30 chord lengths, with the model a third of the way along."],
+        ["Angle of attack", "Rather than rotating the geometry, I split the 100 km/h inflow into two components, 99.61893 km/h and 8.72176 km/h, assigned to the inlet faces."]
+      ]],
+      ["Keeping the meshes comparable", "About 630k cells and 255k nodes each.", [
+        ["Method", "Each configuration used a near-identical mesh, so differences in the results come from the geometry rather than the mesh. Small differences remained only because the geometry itself changed."]
+      ]],
+      ["Why incompressible flow", "At 100 km/h, air density barely changes.", [
+        ["Reasoning", "At low Mach numbers the role of density in the flow is negligible, so an incompressible simulation gives essentially the same answer as a compressible one for much less computation."]
+      ]],
+      ["What the nacelle does to pressure", "About 101,686 Pa ahead of the inlet and 101,550 Pa behind the outlet.", [
+        ["Method", "I simulated the nacelle on its own in the same conditions to see its pressure field."],
+        ["Finding", "Air piles up ahead of the inlet at about 101,686 Pa, against 101,300 Pa in the surrounding air. It loses pressure through the casing, as continuity and Bernoulli’s principle predict, but still leaves the outlet at about 101,550 Pa — above ambient. That makes two high-pressure zones, the stronger one at the front."],
+        ["Link to lift", "Lining the inlet’s zone up with the wing’s underside gave the most lift, lining up the weaker outlet zone gave less and the baseline position used neither."]
+      ]],
+      ["Where the drag difference comes from", "Staggering the wing and nacelle keeps each out of the other’s fast flow.", [
+        ["Finding", "Particle traces show stagnation at the wing’s leading edge and the nacelle inlet, and flow separating around the nacelle. The fastest flow hugs the sides of an obstruction. In the staggered positions the wing sits outside the high-velocity flow leaving the separation point; at the baseline it sits right in it."]
+      ]],
+      ["Limitations", "What this study can and can’t say.", [
+        ["Scope", "The nacelle is an empty casing, so thrust and exhaust effects are missing. The models were scaled down to fit the computing budget, and each configuration ran once. The conclusions hold for this wing and nacelle; other shapes could favor a different position."],
+        ["Next steps", "With more computing, the next step would be moving the engine along two axes and modeling thrust."]
+      ]]
+    ],
+    learned: "This was my first research project. I learned how to set up CFD simulations and check them, how to make sense of thousands of data points, and how small changes in geometry ripple into pressure fields and lift.",
     role: "Sole researcher",
-    tools: ["SimScale", "Fusion 360 CFD", "Data analysis"],
+    tools: ["SimScale", "CAD", "Data analysis"],
+    gallery: [
+      ["assets/img/nacelle-cfd/naca-2412-wing-drawing.webp", "NACA 2412 wing section", "Drawing of the NACA 2412 wing section in isometric, top, side and front views, with a 203.2 mm span and 50.8 mm chord"],
+      ["assets/img/nacelle-cfd/nacelle-drawing.webp", "Custom nacelle", "Dimensioned drawing of the custom nacelle in four views"],
+      ["assets/img/nacelle-cfd/nacelle-positions.webp", "The three nacelle positions", "Side and front views of the wing with the nacelle at each of the three positions"],
+      ["assets/img/nacelle-cfd/meshes-three-positions.webp", "Meshes for all three positions", "Wireframe meshes of the wing and nacelle for the three configurations"],
+      ["assets/img/nacelle-cfd/pressure-fields.webp", "Pressure around the wing and nacelle at each position", "Three pressure contour plots around the wing and nacelle, one per configuration"],
+      ["assets/img/nacelle-cfd/lift-comparison-chart.webp", "Lift after convergence", "Chart of lift force from 800 to 1,500 s for the three configurations"],
+      ["assets/img/nacelle-cfd/lift-to-drag-chart.webp", "Lift-to-drag after convergence", "Chart of lift-to-drag ratio from 800 to 1,500 s, highest for the forward position"]
+    ],
     links: [["Read the project write-up", CFD_URL]]
   },
   {
