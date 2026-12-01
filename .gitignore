@@ -1,4 +1,27 @@
+# Only the website is published: index.html and assets/img/**/*.webp.
+# Everything below stays local and is never pushed.
 .DS_Store
+
+# Source material
 Resources/
 Projects/
 Tharunkumar A.R — Portfolio.html
+
+# Internal notes for Claude (local only)
+CLAUDE.md
+
+# Documents of any kind, anywhere in the repo
+*.pdf
+*.doc
+*.docx
+*.pages
+*.key
+*.ppt
+*.pptx
+*.xls
+*.xlsx
+*.numbers
+*.rtf
+*.txt
+*.md
+*.csv
