@@ -25,3 +25,6 @@ CLAUDE.md
 *.txt
 *.md
 *.csv
+
+# Original photos (full resolution, with GPS metadata)
+/Photography/
