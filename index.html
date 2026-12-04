@@ -940,6 +940,30 @@ const PROJECTS = [
     tools: ["Java", "Odometry", "AI vision", "Color sensors"]
   },
   {
+    slug: "smart-photo-frame", featured: false,
+    title: "Smart photo frame", season: "2026", areas: ["hw", "el"],
+    context: "Personal project",
+    summary: "A desk photo frame I designed in CAD, 3D-printed and built with its electronics integrated into the body.",
+    intro: "A small desk frame for photos, designed and built from scratch. I modeled the enclosure in CAD, 3D-printed it in parts and packaged the electronics inside it.",
+    image: "assets/img/smart-photo-frame/frame-on-desk.webp", alt: "The finished white frame on a desk, showing a photo on its screen, beside a smart plug",
+    subsystems: [
+      ["Enclosure", "A rounded, retro-style body designed in CAD that tilts the screen back toward the viewer. It prints as separate parts: the body, a front bezel and four press-fit legs with square keys."],
+      ["Printing", "The body prints standing on its back on tree supports, which carry the curved shell, while the bezel and legs print flat beside it on the same bed."],
+      ["Electronics", "The screen sits in a pocket sized to it, with a cutout for the camera bump, directly over a dual-coil wireless charger and its driver board. I took the coils and board out of an off-the-shelf charger and seated them in the back of the pocket, so the screen stays charged without a cable plugged into it."]
+    ],
+    learned: "Packaging off-the-shelf electronics into a printed shell showed me how much of a design is set by the parts inside it: the charger’s coils and board decided the pocket’s depth and the frame’s footprint before I drew anything else.",
+    role: "Designer & builder",
+    tools: ["CAD", "3D printing", "Wireless charging", "Electronics integration"],
+    gallery: [
+      ["assets/img/smart-photo-frame/frame-print-bed.webp", "Body, bezel and legs on the print bed", "The frame body printing on tree supports beside the bezel and four legs on a 3D printer bed"],
+      ["assets/img/smart-photo-frame/frame-printed-shell.webp", "Printed and assembled, screen off", "The printed grey frame on its four legs, with dark screen glass in the bezel, on a workbench"],
+      ["assets/img/smart-photo-frame/frame-charger-teardown.webp", "Opening a charger for its coils and board", "A hand holding an opened charger housing with two copper coils wired to a green circuit board"],
+      ["assets/img/smart-photo-frame/frame-parts-layout.webp", "Parts before assembly", "The printed body and loose legs on a desk, with the bare charging coils and circuit board in front"],
+      ["assets/img/smart-photo-frame/frame-coils-installed.webp", "Coils seated in the screen pocket", "The open front of the frame, with the copper charging coils seated at the back of the screen pocket"],
+      ["assets/img/smart-photo-frame/frame-assembly.webp", "Assembly, with the bezel off", "The frame upright with its coils fitted, beside the loose bezel and a screwdriver"]
+    ]
+  },
+  {
     slug: "arcade-game", featured: false,
     title: "Arcade game on custom circuitry", season: "2023", areas: ["sw", "el"],
     context: "UT Austin, CS Academy for All",
